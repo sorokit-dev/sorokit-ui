@@ -19,7 +19,7 @@ export function Modal({ open, onOpenChange, title, description, children, classN
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/40 data-[state=open]:animate-in data-[state=open]:fade-in" />
+        <Dialog.Overlay className="fixed inset-0 bg-black/40 motion-safe:data-[state=open]:animate-[sorokit-enter_150ms_ease-out]" />
         <Dialog.Content
           className={clsx(
             "fixed left-1/2 top-1/2 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",

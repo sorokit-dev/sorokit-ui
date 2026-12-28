@@ -83,6 +83,12 @@ function TransferButton({ send }: { send: () => Promise<unknown> }) {
 | `useWalletState` | UI-friendly wrapper over `@sorokit/core`'s `useWallet` |
 | `useContractCall` | **Experimental**, see below |
 
+## Reduced motion
+
+The modal overlay fades in and transaction toasts fade in and out over 150ms only when `prefers-reduced-motion: no-preference` matches. With reduced motion enabled, they appear and disappear without animation. Import the stylesheet and include the package in Tailwind's content paths as shown above; no animation plugin is required.
+
+Run the generated-CSS regression with `node --test tests/reduced-motion.test.mjs`. For a browser check, open the wallet modal, trigger a transaction toast, and dismiss it with reduced motion disabled, then repeat with the browser's `prefers-reduced-motion: reduce` emulation enabled. Verify fades occur only in the first case and dismissal still works in both cases.
+
 ## Dark mode
 
 Toggle the `dark` class on the `html` element or any ancestor element — all components re-theme via CSS variables automatically. See [THEME.md](THEME.md) for the available tokens.
@@ -101,7 +107,12 @@ Toggle the `dark` class on the `html` element or any ancestor element — all co
 npm install
 npm run typecheck
 npm run build
+node --test tests/reduced-motion.test.mjs
 ```
+
+The reduced-motion regression compiles the actual modal and toast classes and checks their generated animation rules. It also removes the motion gates from each component in turn and verifies that the resulting CSS fails the reduced-motion check.
+
+The CI verify job runs `node --test tests/reduced-motion.test.mjs` from `sorokit-ui`, alongside typecheck, build, and published entry-point checks. Confirm that both reduced-motion tests appear and pass in the hosted PR check log before considering CI verification complete.
 
 ## Contributing
 

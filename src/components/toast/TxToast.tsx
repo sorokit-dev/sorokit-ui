@@ -19,7 +19,7 @@ export function TxToast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () 
     <ToastPrimitive.Root
       className={clsx(
         "rounded-sorokit border p-3 shadow-md",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out",
+        "motion-safe:data-[state=open]:animate-[sorokit-enter_150ms_ease-out] motion-safe:data-[state=closed]:animate-[sorokit-exit_150ms_ease-in]",
         phaseStyles[toast.phase]
       )}
       duration={toast.phase === "pending" ? Infinity : 5000}
