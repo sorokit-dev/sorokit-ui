@@ -2,6 +2,16 @@
  * Import once in your app entry: import "@sorokit/ui/styles.css";
  * Override any variable in your own CSS to rebrand without touching components.
  */
+@keyframes sorokit-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sorokit-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 :root {
   --sorokit-bg: 255 255 255;
   --sorokit-surface: 246 247 249;

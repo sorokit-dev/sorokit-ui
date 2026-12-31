@@ -37,6 +37,9 @@ jobs:
       - name: Install
         working-directory: sorokit-ui
         run: npm install --no-audit --no-fund
+      - name: Reduced-motion regression
+        working-directory: sorokit-ui
+        run: node --test tests/reduced-motion.test.mjs
       - name: Typecheck
         working-directory: sorokit-ui
         run: npm run typecheck
